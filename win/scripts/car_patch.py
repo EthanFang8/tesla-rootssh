@@ -973,7 +973,7 @@ def apply_lib(gid, restart=True):
     vars_ = sorted({p["var"] for p in g["patches"]})
     mounted_vars = []
 
-    if gid == "drivemodes":
+    if gid in ("drivemodes", "drivemodes30012"):
         # FEATURE_autoshiftDREnabled also triggers configuration processing;
         # require the same no-restart guard used by EAP/A camera changes.
         guard = status(["summon"])
@@ -1117,7 +1117,7 @@ def apply_lib(gid, restart=True):
         return {"ok": False, "msg": "回读字节不符，已中止（未挂载）", "steps": steps,
                 "checks": checks, "services": []}
 
-    if gid == "drivemodes":
+    if gid in ("drivemodes", "drivemodes30012"):
         dv_ok, dv_detail = _autoshift_apply()
         steps.append({"step": "启用自动 D/R 换挡 DataValue 并回读", "ok": dv_ok,
                       "detail": dv_detail})
@@ -1250,7 +1250,7 @@ def revert_lib(gid):
         steps.append({"step": "卸载并清理 %s" % var, "ok": uok and ok,
                       "detail": ("%s；%s" % (udet, (o or e).strip()))[:200]})
 
-    if gid == "drivemodes":
+    if gid in ("drivemodes", "drivemodes30012"):
         dv_ok, dv_detail = _autoshift_restore()
         if not dv_ok and "NO_AUTOSHIFT_BACKUP" not in dv_detail:
             steps.append({"step": "恢复自动 D/R 换挡原始 DataValue", "ok": False,
